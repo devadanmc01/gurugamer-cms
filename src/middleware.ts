@@ -1,19 +1,9 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-
-const PRODUCTION_ORIGIN = 'https://guru-gamer.vercel.app'
-const DEV_ORIGINS = ['http://localhost:5173', 'http://localhost:3000']
+import { isAllowedOrigin } from '@/lib/cors'
 
 const ALLOWED_METHODS = 'GET, POST, PUT, PATCH, DELETE, OPTIONS'
 const ALLOWED_HEADERS = 'Content-Type, Authorization'
-
-function isAllowedOrigin(origin: string | null): boolean {
-  if (!origin) return false
-  if (origin === PRODUCTION_ORIGIN) return true
-  if (DEV_ORIGINS.includes(origin)) return true
-  if (/^https:\/\/[\w-]+\.vercel\.app$/.test(origin)) return true
-  return false
-}
 
 function buildCorsHeaders(origin: string | null): HeadersInit {
   const headers: Record<string, string> = {

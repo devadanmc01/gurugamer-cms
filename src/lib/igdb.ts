@@ -1,3 +1,5 @@
+const IGDB_TIMEOUT_MS = 5000;
+
 let accessToken: string | null = null;
 let tokenExpirationTime: number | null = null;
 
@@ -23,6 +25,7 @@ export async function getIGDBAccessToken(): Promise<string> {
 
   const response = await fetch(tokenUrl, {
     method: 'POST',
+    signal: AbortSignal.timeout(IGDB_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -57,6 +60,7 @@ export async function queryIGDB(endpoint: string, body: string): Promise<any> {
       'Content-Type': 'text/plain',
     },
     body,
+    signal: AbortSignal.timeout(IGDB_TIMEOUT_MS),
   });
 
   if (!response.ok) {
