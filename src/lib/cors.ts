@@ -1,13 +1,13 @@
 const ALLOWED_ORIGINS = new Set([
   'https://gurugamer.app',
   'https://www.gurugamer.app',
-  'https://guru-gamer.vercel.app',
+  'https://guru-gamerfront.vercel.app',
   'http://localhost:5173',
   'http://localhost:3000',
 ])
 
-/** Previews de Vercel del frontend (guru-gamer-<hash|git-rama>-<scope>.vercel.app). */
-const PREVIEW_ORIGIN = /^https:\/\/guru-gamer-[\w-]+\.vercel\.app$/
+/** Previews de Vercel del frontend (guru-gamerfront-<hash|git-rama>-devadanmc01s-projects.vercel.app). */
+const PREVIEW_ORIGIN = /^https:\/\/guru-gamerfront-[\w-]+-devadanmc01s-projects\.vercel\.app$/
 
 /** `extra`: orígenes adicionales separados por comas (variable CORS_ORIGINS). */
 export function isAllowedOrigin(

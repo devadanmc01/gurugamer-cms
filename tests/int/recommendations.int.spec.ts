@@ -85,7 +85,13 @@ describe('splitForTranslation', () => {
 describe('CORS y límite de peticiones', () => {
   it('permite el dominio propio y sus previews, no cualquier vercel.app', () => {
     expect(isAllowedOrigin('https://gurugamer.app')).toBe(true)
-    expect(isAllowedOrigin('https://guru-gamer-git-main-user.vercel.app')).toBe(true)
+    expect(isAllowedOrigin('https://guru-gamerfront.vercel.app')).toBe(true)
+    expect(
+      isAllowedOrigin(
+        'https://guru-gamerfront-git-fix-modal-tecl-68a442-devadanmc01s-projects.vercel.app',
+      ),
+    ).toBe(true)
+    expect(isAllowedOrigin('https://guru-gamerfront-otro.vercel.app')).toBe(false)
     expect(isAllowedOrigin('https://otra-app.vercel.app')).toBe(false)
     expect(isAllowedOrigin('https://otra-app.vercel.app', 'https://otra-app.vercel.app')).toBe(true)
   })
