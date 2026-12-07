@@ -1,15 +1,20 @@
 import { NextResponse } from 'next/server'
 import { queryIGDB } from '@/lib/igdb'
+import { isRateLimited } from '@/lib/rateLimit'
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (isRateLimited(request, 30)) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  }
+
   try {
     const { id } = await params
 
-    if (!id) {
-      return NextResponse.json({ error: 'Game ID is required' }, { status: 400 })
+    if (!/^\d{1,9}$/.test(id)) {
+      return NextResponse.json({ error: 'A numeric game ID is required' }, { status: 400 })
     }
 
     const apicalypseQuery = `
@@ -24,10 +29,10 @@ export async function GET(
     }
 
     return NextResponse.json({ game: data[0] })
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error in IGDB game by ID route:', error)
     return NextResponse.json(
-      { error: error.message || 'Internal Server Error' },
+      { error: 'Internal Server Error' },
       { status: 500 }
     )
   }
